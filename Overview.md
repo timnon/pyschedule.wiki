@@ -21,6 +21,9 @@ each task needs at least one resource
 ### Resource Combination (planned)
 - Build a large resource out of smaller one, e.g. `R = R1 + R2` or `Weekend = Saturday + Sunday`
 
+### Resource-Specific Precedences (planned)
+- All precedences restricted to a single resource (slow)
+
 ### Scenario Options
 - is_same_resource_precs_lax (default True): if `T1 < T2`, then if possible both are scheduled on the same resource
 - is_same_resource_precs_tight (default True): if `T1 <= T2`, then if possible both are scheduled on the same resource
