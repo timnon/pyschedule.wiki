@@ -15,6 +15,9 @@ each task needs at least one resource
 - Capacities (#CAP), e.g. `R1 = S.Resource('R1',capacity=(1,4)); T1 = S.Task('T1',capacity_req=2); T1 += R1` (only one capacity type, default is length)
 - Last/First Task on resource (#LAST), e.g. `T1 > R1` or `T1 < R1`
 
+### Task Groups
+- High-Multiplicity type definition of similar tasks (#GROUP) for speed
+
 ### Resource Combination (planned)
 - Build a large resource out of smaller one, e.g. `R = R1 + R2` or `Weekend = Saturday + Sunday`
 
@@ -26,7 +29,7 @@ each task needs at least one resource
 ### Solvers
 
 - pulp.solve (big-M MIP): #BOUND, #PREC+, #TIGHT+, #COND+, #MULT, #ALT
-- pulp.solve_discrete (time-discrete MIP): #BOUND, #PREC+, #TIGHT+, #COND+, #MULT, #ALT, #CUM, #CAP
+- pulp.solve_discrete (time-discrete MIP): #BOUND, #PREC+, #TIGHT+, #COND+, #MULT, #ALT, #CUM, #CAP, #GROUP
 - ortools.solve: #BOUND, #PREC, #TIGHT, #COND+, #MULT, #ALT, #CUM, #CAP
 - cpoptimizer.solve (very beta): #BOUND, #PREC, #TIGHT, #MULT, #ALT
 
