@@ -16,7 +16,7 @@ each task needs at least one resource
 - Last/First Task on resource (#LAST), e.g. `T1 > R1` or `T1 < R1`
 
 ### Task Groups
-- High-Multiplicity type definition of similar tasks (#GROUP) for speed
+- High-Multiplicity type definition of similar tasks for speed (#GROUP)
 
 ### Resource Combination (planned)
 - Build a large resource out of smaller one, e.g. `R = R1 + R2` or `Weekend = Saturday + Sunday`
