@@ -5,7 +5,7 @@ This page lists the basic capabilities of pyschedule and the so-far supported so
 
 pyschedule tries to gain the best of two worlds by supporting classical IP-models as well as Constraint Programming solvers:
 
-- **solvers.pulp.solve :** classical bigM-type solver, works for small models. Use parameter "kind" to select the IP-solver (CBC(default),CPLEX,GLPK)
+- **solvers.pulp.solve :** classical bigM-type solver build on top of package pulp, works for small models. Use parameter "kind" to select the IP-solver (CBC(default),CPLEX,GLPK)
 - **solvers.pulp.solve_discrete :** time-indexed IP, requires a "horizon"-parameter which defines the maximum number of time periods
 - **solvers.ortools.solve :** the open source CP-solver of google, a little restricted to good to ensure feasibility of larger models. Also requires the "horizon"-parameter
 - **solvers.cpoptimizer.solve :** IBM CP Optimizer, requires command "oplrun" to be in the path. Runs fast on very large problems
