@@ -42,10 +42,11 @@ each task needs at least one resource
 
 
 ### Solvers
-- pulp.solve (big-M MIP): #BOUND, #PREC+, #TIGHT+, #COND, #MULT, #ALT
-- pulp.solve_discrete (time-discrete MIP): #BOUND, #PREC+, #TIGHT+, #COND, #MULT, #ALT, #CUM, #CAP, #GROUP
-- ortools.solve: #BOUND, #PREC, #TIGHT, #COND, #MULT, #ALT, #CUM, #CAP
-- cpoptimizer.solve (very beta): #BOUND, #PREC, #TIGHT, #MULT, #ALT
+- solvers.pulp.solve (big-M MIP): #BOUND, #PREC+, #TIGHT+, #COND, #MULT, #ALT
+- solvers.pulp.solve_discrete (time-discrete MIP): #BOUND, #PREC+, #TIGHT+, #COND, #MULT, #ALT, #CUM, #CAP, #GROUP
+- solvers.ortools.solve: #BOUND, #PREC, #TIGHT, #COND, #MULT, #ALT, #CUM, #CAP
+- solvers.cpoptimizer.solve: #BOUND, #PREC, #TIGHT, #MULT, #ALT
+- solvers.cpoptimizer.solve_docloud: #BOUND, #PREC, #TIGHT, #MULT, #ALT
 
 ### Heuristics
 - listsched.solve
