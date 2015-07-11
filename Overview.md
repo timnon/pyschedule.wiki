@@ -11,7 +11,6 @@ pyschedule tries to gain the best of two worlds by supporting classical IP-model
 - **solvers.cpoptimizer.solve :** IBM CP Optimizer, requires command "oplrun" to be executable. Runs fast on very large problems
 - **solvers.cpoptimizer.solve_docloud** : IBM CP Optimizer hosted in the cloud, you need to provide an "api_key" which you can get at https://developer.ibm.com/docloud/ for a trial
 
-A detailed list of possible constraints:
 
 ### Precedences
 - Bounds (#BOUND), e.g. `T1 > 3` or `T1 < 5`
