@@ -46,21 +46,103 @@ each task needs at least one resource
 - solvers.cpoptimizer.solve_docloud: #BOUND, #PREC, #TIGHT, #MULT, #ALT
 
 
-          pulp.solve pulp.solve_discrete ortools.solve cpoptimizer.solve
-scenario                                                                
-ZERO            True                True          True                na
-BOUND           True                True          True                na
-PREC            True                True          True                na
-PRECPLUS        True                True         False                na
-TIGHT           True                True          True                na
-TIGHTPLUS       True                True         False                na
-COND            True                True         False                na
-ALT             True                True          True                na
-MULT            True                True          True                na
-CUM            False                True         False                na
-
 ### Heuristics
 - listsched.solve
 - localsearch.solve
+
+
+
+
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>pulp.solve</th>
+      <th>pulp.solve_discrete</th>
+      <th>ortools.solve</th>
+      <th>cpoptimizer.solve</th>
+    </tr>
+    <tr>
+      <th>scenario</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>ZERO</th>
+      <td>  True</td>
+      <td> True</td>
+      <td>  True</td>
+      <td> na</td>
+    </tr>
+    <tr>
+      <th>BOUND</th>
+      <td>  True</td>
+      <td> True</td>
+      <td>  True</td>
+      <td> na</td>
+    </tr>
+    <tr>
+      <th>PREC</th>
+      <td>  True</td>
+      <td> True</td>
+      <td>  True</td>
+      <td> na</td>
+    </tr>
+    <tr>
+      <th>PRECPLUS</th>
+      <td>  True</td>
+      <td> True</td>
+      <td> False</td>
+      <td> na</td>
+    </tr>
+    <tr>
+      <th>TIGHT</th>
+      <td>  True</td>
+      <td> True</td>
+      <td>  True</td>
+      <td> na</td>
+    </tr>
+    <tr>
+      <th>TIGHTPLUS</th>
+      <td>  True</td>
+      <td> True</td>
+      <td> False</td>
+      <td> na</td>
+    </tr>
+    <tr>
+      <th>COND</th>
+      <td>  True</td>
+      <td> True</td>
+      <td> False</td>
+      <td> na</td>
+    </tr>
+    <tr>
+      <th>ALT</th>
+      <td>  True</td>
+      <td> True</td>
+      <td>  True</td>
+      <td> na</td>
+    </tr>
+    <tr>
+      <th>MULT</th>
+      <td>  True</td>
+      <td> True</td>
+      <td>  True</td>
+      <td> na</td>
+    </tr>
+    <tr>
+      <th>CUM</th>
+      <td> False</td>
+      <td> True</td>
+      <td> False</td>
+      <td> na</td>
+    </tr>
+  </tbody>
+</table>
 
 
