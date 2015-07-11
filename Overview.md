@@ -15,19 +15,19 @@ A detailed list of possible constraints:
 
 ### Precedences
 - Bounds (#BOUND), e.g. `T1 > 3` or `T1 < 5`
-- Precedences (#PREC), e.g. `T1 < T2` with offset (#PREC+) e.g. `T1 + 3 < T2`
-- Tight Precedences (#TIGHT), e.g. `T1 <= T2` with offset (#TIGHT+) e.g. `T1 + 3 <= T2`
-- Conditional Precedences (#COND), e.g. `T1 + 3 << T2` (apply whenever any! resource is shared)
+- Precedences (PREC), e.g. `T1 < T2` with offset (PRECPLUS) e.g. `T1 + 3 < T2`
+- Tight Precedences (TIGHT), e.g. `T1 <= T2` with offset (TIGHTPLUS) e.g. `T1 + 3 <= T2`
+- Conditional Precedences (COND), e.g. `T1 + 3 << T2` (apply whenever any! resource is shared)
 
 ### Resources
 each task needs at least one resource
-- Multiple resources (#MULT), e.g. `T1 += R1, R2`
-- Alternative resources (#ALT), e.g. `T1 += R1 | R2`
-- Cumulative resources (#CUMUL), e.g. `R1 = S.Resource('R1',size=3); T1 += 2*R1`
+- Multiple resources (MULT), e.g. `T1 += R1, R2`
+- Alternative resources (ALT), e.g. `T1 += R1 | R2`
+- Cumulative resources (CUMUL), e.g. `R1 = S.Resource('R1',size=3); T1 += 2*R1`
 - Capacities (#CAP), e.g. `R1 = S.Resource('R1',capacity=(1,4)); T1 = S.Task('T1',capacity_req=2); T1 += R1` (only one capacity type, default is length)
 - Last/First Task on resource (#LAST), e.g. `T1 > R1` or `T1 < R1`
 
-
+<br><br>
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
