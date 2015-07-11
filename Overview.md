@@ -38,7 +38,7 @@ output of example test-solvers, see https://github.com/timnon/pyschedule/blob/ma
       <th>pulp.solve</th>
       <th>pulp.solve_discrete</th>
       <th>ortools.solve</th>
-      <th>cpoptimizer.solve_docloud</th>
+      <th>cpoptimizer.solve</th>
     </tr>
     <tr>
       <th>scenario</th>
