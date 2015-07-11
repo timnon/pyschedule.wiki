@@ -23,32 +23,9 @@ A detailed list of possible constraints:
 each task needs at least one resource
 - Multiple resources (#MULT), e.g. `T1 += R1, R2`
 - Alternative resources (#ALT), e.g. `T1 += R1 | R2`
-- Cumulative resources (#CUM), e.g. `R1 = S.Resource('R1',size=3); T1 += 2*R1`
+- Cumulative resources (#CUMUL), e.g. `R1 = S.Resource('R1',size=3); T1 += 2*R1`
 - Capacities (#CAP), e.g. `R1 = S.Resource('R1',capacity=(1,4)); T1 = S.Task('T1',capacity_req=2); T1 += R1` (only one capacity type, default is length)
 - Last/First Task on resource (#LAST), e.g. `T1 > R1` or `T1 < R1`
-
-### Task Groups (will be replaced by mult parameter of tasks)
-- High-Multiplicity type definition of similar tasks for speed (#GROUP)
-
-### Scenario Options
-- is_same_resource_precs_lax (default True): if `T1 < T2`, then if possible both are scheduled on the same resource
-- is_same_resource_precs_tight (default True): if `T1 <= T2`, then if possible both are scheduled on the same resource
-
-
-### Solvers
-- solvers.pulp.solve: #BOUND, #PREC+, #TIGHT+, #COND, #MULT, #ALT
-- solvers.pulp.solve_discrete: #BOUND, #PREC+, #TIGHT+, #COND, #MULT, #ALT, #CUM, #CAP, #GROUP
-- solvers.ortools.solve: #BOUND, #PREC, #TIGHT, #COND, #MULT, #ALT, #CUM, #CAP
-- solvers.cpoptimizer.solve: #BOUND, #PREC, #TIGHT, #MULT, #ALT
-- solvers.cpoptimizer.solve_docloud: #BOUND, #PREC, #TIGHT, #MULT, #ALT
-
-
-### Heuristics
-- listsched.solve
-- localsearch.solve
-
-
-
 
 
 <table border="1" class="dataframe">
@@ -58,7 +35,7 @@ each task needs at least one resource
       <th>pulp.solve</th>
       <th>pulp.solve_discrete</th>
       <th>ortools.solve</th>
-      <th>cpoptimizer.solve</th>
+      <th>__main__.solve_docloud</th>
     </tr>
     <tr>
       <th>scenario</th>
@@ -74,72 +51,84 @@ each task needs at least one resource
       <td>  True</td>
       <td> True</td>
       <td>  True</td>
-      <td> na</td>
+      <td> True</td>
     </tr>
     <tr>
       <th>BOUND</th>
       <td>  True</td>
       <td> True</td>
       <td>  True</td>
-      <td> na</td>
+      <td> True</td>
     </tr>
     <tr>
       <th>PREC</th>
       <td>  True</td>
       <td> True</td>
       <td>  True</td>
-      <td> na</td>
+      <td> True</td>
     </tr>
     <tr>
       <th>PRECPLUS</th>
       <td>  True</td>
       <td> True</td>
       <td> False</td>
-      <td> na</td>
+      <td> True</td>
     </tr>
     <tr>
       <th>TIGHT</th>
       <td>  True</td>
       <td> True</td>
       <td>  True</td>
-      <td> na</td>
+      <td> True</td>
     </tr>
     <tr>
       <th>TIGHTPLUS</th>
       <td>  True</td>
       <td> True</td>
       <td> False</td>
-      <td> na</td>
+      <td> True</td>
     </tr>
     <tr>
       <th>COND</th>
       <td>  True</td>
       <td> True</td>
       <td> False</td>
-      <td> na</td>
+      <td> True</td>
     </tr>
     <tr>
       <th>ALT</th>
       <td>  True</td>
       <td> True</td>
       <td>  True</td>
-      <td> na</td>
+      <td> True</td>
     </tr>
     <tr>
       <th>MULT</th>
       <td>  True</td>
       <td> True</td>
       <td>  True</td>
-      <td> na</td>
+      <td> True</td>
     </tr>
     <tr>
-      <th>CUM</th>
+      <th>CUMUL</th>
       <td> False</td>
       <td> True</td>
       <td> False</td>
-      <td> na</td>
+      <td> True</td>
     </tr>
   </tbody>
 </table>
 
 
+### Heuristics
+- listsched.solve
+- localsearch.solve
+
+
+
+### Task Groups (will be replaced by mult parameter of tasks)
+- High-Multiplicity type definition of similar tasks for speed (#GROUP)
+
+### Scenario Options
+- is_same_resource_precs_lax (default True): if `T1 < T2`, then if possible both are scheduled on the same resource
+- is_same_resource_precs_tight (default True): if `T1 <= T2`, then if possible both are scheduled on the same resource
