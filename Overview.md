@@ -23,8 +23,8 @@ each task needs at least one resource
 - Multiple resources (MULT), e.g. `T1 += R1, R2`
 - Alternative resources (ALT), e.g. `T1 += R1 | R2`
 - Cumulative resources (CUMUL), e.g. `R1 = S.Resource('R1',size=3); T1 += 2*R1`
-- Capacities (#CAP), e.g. `R1 = S.Resource('R1',capacity=(1,4)); T1 = S.Task('T1',capacity_req=2); T1 += R1` (only one capacity type, default is length)
-- Last/First Task on resource (#LAST), e.g. `T1 > R1` or `T1 < R1`
+- likely to change: Capacities (CAP), e.g. `R1 = S.Resource('R1',capacity=(1,4)); T1 = S.Task('T1',capacity_req=2); T1 += R1` (only one capacity type, default is length)
+- likely to change: Last/First Task on resource (LAST), e.g. `T1 > R1` or `T1 < R1`
 
 
 
