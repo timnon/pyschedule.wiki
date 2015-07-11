@@ -13,7 +13,7 @@ pyschedule tries to gain the best of two worlds by supporting classical IP-model
 
 
 ### Precedences
-- Bounds (#BOUND), e.g. `T1 > 3` or `T1 < 5`
+- Bounds (BOUND), e.g. `T1 > 3` or `T1 < 5`
 - Precedences (PREC), e.g. `T1 < T2` with offset (PRECPLUS) e.g. `T1 + 3 < T2`
 - Tight Precedences (TIGHT), e.g. `T1 <= T2` with offset (TIGHTPLUS) e.g. `T1 + 3 <= T2`
 - Conditional Precedences (COND), e.g. `T1 + 3 << T2` (apply whenever any! resource is shared)
