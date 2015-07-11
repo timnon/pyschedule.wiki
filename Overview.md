@@ -47,13 +47,6 @@ each task needs at least one resource
   </thead>
   <tbody>
     <tr>
-      <th>ZERO</th>
-      <td>  True</td>
-      <td> True</td>
-      <td>  True</td>
-      <td> True</td>
-    </tr>
-    <tr>
       <th>BOUND</th>
       <td>  True</td>
       <td> True</td>
