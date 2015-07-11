@@ -27,7 +27,9 @@ each task needs at least one resource
 - Capacities (#CAP), e.g. `R1 = S.Resource('R1',capacity=(1,4)); T1 = S.Task('T1',capacity_req=2); T1 += R1` (only one capacity type, default is length)
 - Last/First Task on resource (#LAST), e.g. `T1 > R1` or `T1 < R1`
 
-<br><br>
+
+
+### Solver Capabilities
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
