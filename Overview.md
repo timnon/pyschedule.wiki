@@ -29,6 +29,8 @@ each task needs at least one resource
 
 
 ### Solver Capabilities
+output of example test-solvers, see https://github.com/timnon/pyschedule/blob/master/examples/test-solvers.py
+
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
