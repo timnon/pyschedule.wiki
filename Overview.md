@@ -45,6 +45,20 @@ each task needs at least one resource
 - solvers.cpoptimizer.solve: #BOUND, #PREC, #TIGHT, #MULT, #ALT
 - solvers.cpoptimizer.solve_docloud: #BOUND, #PREC, #TIGHT, #MULT, #ALT
 
+
+          pulp.solve pulp.solve_discrete ortools.solve cpoptimizer.solve
+scenario                                                                
+ZERO            True                True          True                na
+BOUND           True                True          True                na
+PREC            True                True          True                na
+PRECPLUS        True                True         False                na
+TIGHT           True                True          True                na
+TIGHTPLUS       True                True         False                na
+COND            True                True         False                na
+ALT             True                True          True                na
+MULT            True                True          True                na
+CUM            False                True         False                na
+
 ### Heuristics
 - listsched.solve
 - localsearch.solve
