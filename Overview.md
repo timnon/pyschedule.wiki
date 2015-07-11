@@ -19,9 +19,6 @@ A detailed list of possible constraints:
 - Tight Precedences (#TIGHT), e.g. `T1 <= T2` with offset (#TIGHT+) e.g. `T1 + 3 <= T2`
 - Conditional Precedences (#COND), e.g. `T1 + 3 << T2` (apply whenever any! resource is shared)
 
-### Resource-Specific Precedences (planned)
-- All precedences restricted to a single resource (slow)
-
 ### Resources
 each task needs at least one resource
 - Multiple resources (#MULT), e.g. `T1 += R1, R2`
@@ -30,7 +27,7 @@ each task needs at least one resource
 - Capacities (#CAP), e.g. `R1 = S.Resource('R1',capacity=(1,4)); T1 = S.Task('T1',capacity_req=2); T1 += R1` (only one capacity type, default is length)
 - Last/First Task on resource (#LAST), e.g. `T1 > R1` or `T1 < R1`
 
-### Task Groups (optional)
+### Task Groups (will be replaced by mult parameter of tasks)
 - High-Multiplicity type definition of similar tasks for speed (#GROUP)
 
 ### Scenario Options
