@@ -35,7 +35,7 @@ each task needs at least one resource
       <th>pulp.solve</th>
       <th>pulp.solve_discrete</th>
       <th>ortools.solve</th>
-      <th>__main__.solve_docloud</th>
+      <th>cpoptimizer.solve_docloud</th>
     </tr>
     <tr>
       <th>scenario</th>
