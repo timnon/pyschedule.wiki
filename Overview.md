@@ -5,13 +5,13 @@ This page lists the basic capabilities of pyschedule and the so-far supported so
 
 pyschedule tries to gain the best of two worlds by supporting classical IP-models as well as Constraint Programming solvers:
 
-- **solvers.pulp.solve(scenario,kind) :** classical bigM-type IP-formulation build on top of package pulp, works for small models. Use parameter "kind" to select the IP-solver ('CBC' (default if kind is not provided), 'CPLEX', 'GLPK'). CBC is part of pulp and hence works out of the box
+- **solvers.pulp.solve(scenario,kind) :** classical bigM-type IP-formulation build on top of package pulp, works for small models. Use parameter "kind" to select the IP-solver ("CBC" (default if kind is not provided), "CPLEX", "GLPK"). CBC is part of pulp and hence works out of the box
 - **solvers.pulp.solve_discrete(scenario,horizon,kind) :** time-indexed IP-formulation, requires a "horizon"-parameter which defines the maximum number of time periods. The specific IP-solver can also be selected via parameter "kind"
-- **solvers.ortools.solve(scenario,horizon) :** the open source CP-solver of Google, a little restricted but good to ensure feasibility of larger models. Also requires the "horizon"-parameter
+- **solvers.ortools.solve(scenario,horizon) :** the open source CP-solver of Google, a little restricted but good to ensure feasibility of larger models. Also requires the "horizon"-parameter. Make sure that package "ortools" is installed
 - **solvers.cpoptimizer.solve(scenario) :** IBM CP Optimizer, requires command "oplrun" to be executable. Runs fast on very large problems
 - **solvers.cpoptimizer.solve_docloud(scenario,api_key) :** IBM CP Optimizer hosted in the cloud, you need to provide an "api_key" which you can get at https://developer.ibm.com/docloud/ for a trial
 
-pyschedule has been tested with python 2.7 and 3.4
+pyschedule has been tested with python 2.7 and 3.4. All solvers support a msg-flag to switch feedback on/off. solvers.pulp.solve, solvers.pulp.solve_discrete and solvers.ortools.solve
 
 
 ### Precedences
