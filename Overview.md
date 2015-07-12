@@ -10,8 +10,9 @@ pyschedule tries to gain the best of two worlds by supporting classical MIP-mode
 - **solvers.ortools.solve(scenario,horizon) :** the open source CP-solver of Google, a little restricted but good to ensure feasibility of larger models. Also requires the "horizon"-parameter. Make sure that package "ortools" is installed
 - **solvers.cpoptimizer.solve(scenario) :** IBM CP Optimizer, requires command "oplrun" to be executable. Runs fast on very large problems
 - **solvers.cpoptimizer.solve_docloud(scenario,api_key) :** IBM CP Optimizer hosted in the cloud, you need to provide an "api_key" which you can get at https://developer.ibm.com/docloud/ for a trial
+- to be continued ...
 
-pyschedule has been tested with python 2.7 and 3.4. All solvers support a msg-flag to switch feedback on/off. solvers.pulp.solve, solvers.pulp.solve_discrete and solvers.ortools.solve
+pyschedule has been tested with python 2.7 and 3.4. All solvers support a parameter "msg" to switch feedback on/off. Moreover, solvers.pulp.solve, solvers.pulp.solve_discrete and solvers.ortools.solve support a parameter "time_limit" to limit the running time.
 
 
 ### Precedences
