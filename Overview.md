@@ -11,19 +11,19 @@ In a nutshell, pyschedule is a package to formulate and solve resource-constrain
 
 ### Solvers
 
-pyschedule tries to gain the best of two worlds by supporting classical MIP-models as well as Constraint Programming solvers:
+pyschedule tries to gain the best of two worlds by supporting classical MIP-models as well as Constraint Programming solvers. All solvers are in the solvers subpackage:
 
-- **solvers.pulp.solve(scenario,kind) :** classical bigM-type MIP-formulation build on top of package pulp, works for small models. Use parameter "kind" to select the MIP-solver ("CBC" (default if kind is not provided), "CPLEX", "GLPK"). CBC is part of pulp and hence works out of the box
-- **solvers.pulp.solve_discrete(scenario,horizon,kind) :** time-indexed MIP-formulation, requires a "horizon"-parameter which defines the maximum number of time periods. The specific MIP-solver can also be selected via parameter "kind"
-- **solvers.ortools.solve(scenario,horizon) :** the open source CP-solver of Google, a little restricted but good to ensure feasibility of larger models. Also requires the "horizon"-parameter. Make sure that package "ortools" is installed
-- **solvers.cpoptimizer.solve(scenario) :** IBM CP Optimizer, requires command "oplrun" to be executable. Runs fast on very large problems
-- **solvers.cpoptimizer.solve_docloud(scenario,api_key) :** IBM CP Optimizer hosted in the cloud, you need to provide an "api_key" which you can get at https://developer.ibm.com/docloud/ for a trial
+- **pulp.solve(scenario,kind) :** classical bigM-type MIP-formulation build on top of package pulp, works for small models. Use parameter "kind" to select the MIP-solver ("CBC" (default if kind is not provided), "CPLEX", "GLPK"). CBC is part of pulp and hence works out of the box
+- **pulp.solve_discrete(scenario,horizon,kind) :** time-indexed MIP-formulation, requires a "horizon"-parameter which defines the maximum number of time periods. The specific MIP-solver can also be selected via parameter "kind"
+- **ortools.solve(scenario,horizon) :** the open source CP-solver of Google, a little restricted but good to ensure feasibility of larger models. Also requires the "horizon"-parameter. Make sure that package "ortools" is installed
+- **cpoptimizer.solve(scenario) :** IBM CP Optimizer, requires command "oplrun" to be executable. Runs fast on very large problems
+- **cpoptimizer.solve_docloud(scenario,api_key) :** IBM CP Optimizer hosted in the cloud, you need to provide an "api_key" which you can get at https://developer.ibm.com/docloud/ for a trial
 - to be continued ...
 
 There are also some pre-defined heuristics (meta-solvers) that build on other solvers:
 
-- **solvers.listsched.solve :** iteratively add tasks
-- **solvers.localsearch.solve :** iteratively remove and add tasks
+- **listsched.solve :** iteratively add tasks
+- **localsearch.solve :** iteratively remove and add tasks
 
 
 pyschedule has been tested with python 2.7 and 3.4. All solvers support a parameter "msg" to switch feedback on/off. Moreover, solvers.pulp.solve, solvers.pulp.solve_discrete and solvers.ortools.solve support a parameter "time_limit" to limit the running time.
