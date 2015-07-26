@@ -20,6 +20,12 @@ pyschedule tries to gain the best of two worlds by supporting classical MIP-mode
 - **solvers.cpoptimizer.solve_docloud(scenario,api_key) :** IBM CP Optimizer hosted in the cloud, you need to provide an "api_key" which you can get at https://developer.ibm.com/docloud/ for a trial
 - to be continued ...
 
+There are also some pre-defined heuristics (meta-solvers) that build on other solvers:
+### Heuristics
+- **solvers.listsched.solve :** iteratively add tasks
+- **solvers.localsearch.solve :** iteratively remove and add tasks
+
+
 pyschedule has been tested with python 2.7 and 3.4. All solvers support a parameter "msg" to switch feedback on/off. Moreover, solvers.pulp.solve, solvers.pulp.solve_discrete and solvers.ortools.solve support a parameter "time_limit" to limit the running time.
 
 ### Constraints
@@ -142,12 +148,7 @@ output of https://github.com/timnon/pyschedule/blob/master/examples/test-solvers
   </tbody>
 </table>
 
-True means that the constraint is working, False means that the constraint has no effect, and Error means that it produces an error when using it.
-
-
-### Heuristics
-- listsched.solve
-- localsearch.solve
+True means that the constraint is working, False means that the constraint has no effect, and Error means that it produces an error when using it (to be fixed).
 
 
 
