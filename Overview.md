@@ -3,11 +3,13 @@ In a nutshell, pyschedule is a package to formulate and solve resource-constrain
 - **precedence relations between tasks** (e.g. this one is before this one)
 - **resource requirements of tasks** (e.g. this one can be done either by him or her)
 
-The basic architecture is as follows:
+### Architecture
 
 - pyschedule is organized in scenarios where a scenario S is basically a list of tasks S.T, resources S.R and constraints S.constraints between tasks or tasks and resources. However, it is not necessary to study the internals of pyschedule to use it
 - the python language is exploited to provide a syntax that is comparable to the usual declarative description languages, e.g. S += T1 < T2 means that in scenario S task T1 should finish before task T2 starts. Technically, T1 < T2 generates a constraint of type PrecedenceLax which is added to S
 - scenarios can be solved using different solvers which are not part of pyschedule. Hence, pyschedule offers a convenient front-end to formulate scheduling problems in order to try different approaches. The solution is written directly to the scenario. Specifically, each task T gets a start T.start and a list of resources T.resources
+
+### Solvers
 
 pyschedule tries to gain the best of two worlds by supporting classical MIP-models as well as Constraint Programming solvers:
 
@@ -20,8 +22,9 @@ pyschedule tries to gain the best of two worlds by supporting classical MIP-mode
 
 pyschedule has been tested with python 2.7 and 3.4. All solvers support a parameter "msg" to switch feedback on/off. Moreover, solvers.pulp.solve, solvers.pulp.solve_discrete and solvers.ortools.solve support a parameter "time_limit" to limit the running time.
 
+### Constrains
 
-### Precedences
+#### Precedences
 - **FIX :** fixed start and used resources, e.g. `T1.start = 3; T1.resource = [R1]`
 - **BOUND :** normal bounds, e.g. `T1 > 3` or `T1 < 5`
 - **LAX :** lax precedences, e.g. `T1 < T2`
@@ -30,7 +33,7 @@ pyschedule has been tested with python 2.7 and 3.4. All solvers support a parame
 - **TIGHTPLUS :** tight precedences with offset, e.g. `T1 + 3 <= T2`
 - **COND :** conditional precedences, e.g. `T1 + 3 << T2` (apply whenever any! resource is shared)
 
-### Resources
+#### Resources
 each task needs at least one resource
 - **MULT :** Multiple resources, e.g. `T1 += R1, R2`
 - Alternative resources (ALT), e.g. `T1 += R1 | R2`
