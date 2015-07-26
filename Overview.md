@@ -39,7 +39,7 @@ pyschedule has been tested with python 2.7 and 3.4. All solvers support a parame
 - **LAXPLUS :** lax precedences with offset, e.g. `T1 + 3 < T2`, T1 is finished 3 time units before T2 starts
 - **TIGHT :** tight precedences, e.g. `T1 <= T2`, T2 starts exactly when T1 finishes
 - **TIGHTPLUS :** tight precedences with offset, e.g. `T1 + 3 <= T2`, T2 starts exactly 3 time units after T1 finishes
-- **COND :** conditional precedences, e.g. `T1 + 3 << T2`, if T1 and T2 share any resource and T1 finishes before T2, then T1 is finished 3 time units before T2 starts
+- **COND :** conditional precedences, e.g. `T1 + 3 << T2`, if T1 and T2 share any resource and T1 finishes before T2, then T1 is finished even 3 time units before T2 starts
 
 #### Resources
 each task needs at least one resource. To keep the syntax concise, pyschedule used % as an operator to connect tasks and resources
