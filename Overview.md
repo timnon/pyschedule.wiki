@@ -22,32 +22,26 @@ pyschedule tries to gain the best of two worlds by supporting classical MIP-mode
 
 pyschedule has been tested with python 2.7 and 3.4. All solvers support a parameter "msg" to switch feedback on/off. Moreover, solvers.pulp.solve, solvers.pulp.solve_discrete and solvers.ortools.solve support a parameter "time_limit" to limit the running time.
 
-### Constrains
+### Constraints
 
 #### Precedences
-- **FIX :** fixed start and used resources, e.g. `T1.start = 3; T1.resource = [R1]`
-- **BOUND :** normal bounds, e.g. `T1 > 3` or `T1 < 5`
-- **LAX :** lax precedences, e.g. `T1 < T2`
-- **LAXPLUS :** lax precedences with offset, e.g. `T1 + 3 < T2`
-- **TIGHT :** tight precedences, e.g. `T1 <= T2` 
-- **TIGHTPLUS :** tight precedences with offset, e.g. `T1 + 3 <= T2`
-- **COND :** conditional precedences, e.g. `T1 + 3 << T2` (apply whenever any! resource is shared)
+- **FIX :** fixed start and used resources, e.g. `T1.start = 3; T1.resource = [R1]`, this ensures that T1 will be scheduled starting at time 3 on resource R1. Note that this partially overwrites the final solution. Hence, the solving process respects a given partial solution
+- **BOUND :** normal bounds, e.g. `T1 > 3` or `T1 < 5`, this ensures that T1 is scheduled in between 3 and 5
+- **LAX :** lax precedences, e.g. `T1 < T2`, T1 is finished before T2 starts
+- **LAXPLUS :** lax precedences with offset, e.g. `T1 + 3 < T2`, T1 is finished 3 time units before T2 starts
+- **TIGHT :** tight precedences, e.g. `T1 <= T2`, T2 starts exactly when T1 finishes
+- **TIGHTPLUS :** tight precedences with offset, e.g. `T1 + 3 <= T2`, T2 starts exactly 3 time units after T1 finishes
+- **COND :** conditional precedences, e.g. `T1 + 3 << T2`, if T1 and T2 share any resource, then T1 is finished 3 time units before T2 starts
 
 #### Resources
 each task needs at least one resource. To keep the syntax concise, pyschedule used % as an operator to connect tasks and resources
-- **MULT :** multiple resources, e.g. `S += T1 % [R1, R2]`, this ensures that T1 uses R1 and R2
-- **ALT :** alternative resources, e.g. `S += T1 % R1 | R2`, this ensures that T1 uses either R1 or R2
-- **ALTMULT :** alternative resources which are similar for different tasks, e.g. S += R1 | R2 % [T1,T2], this ensures that if T1 and T2 either use R1 or R2, but they both use the same one
-- **CUMUL :** cumulative resources, e.g. `R1 = S.Resource('R1',size=3); S += T1 % R1*2`, this ensures that R1 has size 3 and T1 uses 2 units of that size whenever run. This can be used to model worker pools or any other resource with a high multiplicity. Using a resource of size n instead n resources of size 1 often helps also the solver
+- **MULT :** multiple resources, e.g. `S += T1 % [R1, R2]`, T1 uses R1 and R2
+- **ALT :** alternative resources, e.g. `S += T1 % R1 | R2`, T1 uses either R1 or R2
+- **ALTMULT :** alternative resources which are similar for different tasks, e.g. S += R1 | R2 % [T1,T2], if T1 and T2 either use R1 or R2, but they both use the same one
+- **CUMUL :** cumulative resources, e.g. `R1 = S.Resource('R1',size=3); S += T1 % R1*2`, R1 has size 3 and T1 uses 2 units of that size whenever run. This can be used to model worker pools or any other resource with a high multiplicity. Using a resource of size n instead n resources of size 1 often helps also the solver
 
 
-
-- likely to change: Capacities (CAP), e.g. `R1 = S.Resource('R1',capacity=(1,4)); T1 = S.Task('T1',capacity_req=2); T1 += R1` (only one capacity type, default is length)
-- likely to change: Last/First Task on resource (LAST), e.g. `T1 > R1` or `T1 < R1`
-
-
-
-### Solver Capabilities
+### Solvers vs Constraints
 output of https://github.com/timnon/pyschedule/blob/master/examples/test-solvers.py
 
 <table border="1" class="dataframe">
@@ -154,6 +148,11 @@ True means that the constraint is working, False means that the constraint has n
 ### Heuristics
 - listsched.solve
 - localsearch.solve
+
+
+
+- likely to change: Capacities (CAP), e.g. `R1 = S.Resource('R1',capacity=(1,4)); T1 = S.Task('T1',capacity_req=2); T1 += R1` (only one capacity type, default is length)
+- likely to change: Last/First Task on resource (LAST), e.g. `T1 > R1` or `T1 < R1`
 
 
 
