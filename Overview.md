@@ -1,4 +1,4 @@
-In a nutshell, pyschedule is a package to formulate and solve resource-constrained scheduling problems, which covers a lot! The main modelling entities are:
+In a nutshell, pyschedule is a package to formulate and solve resource-constrained scheduling problems, which covers a lot! Its main modeling entities are:
 
 - **precedence relations between tasks** (e.g. this one is before this one)
 - **resource requirements of tasks** (e.g. this one can be done either by him or her)
