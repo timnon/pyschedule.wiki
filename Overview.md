@@ -28,7 +28,7 @@ pyschedule has been tested with python 2.7 and 3.4. All solvers support a parame
 ### Precedences
 - Fixed Start and Resources (FIX), e.g. `T1.start = 3; T1.resource = [R1]`
 - Bounds (BOUND), e.g. `T1 > 3` or `T1 < 5`
-- Precedences (PREC), e.g. `T1 < T2` with offset (PRECPLUS) e.g. `T1 + 3 < T2`
+- Lax Precedences (LAX), e.g. `T1 < T2` with offset (LAXPLUS) e.g. `T1 + 3 < T2`
 - Tight Precedences (TIGHT), e.g. `T1 <= T2` with offset (TIGHTPLUS) e.g. `T1 + 3 <= T2`
 - Conditional Precedences (COND), e.g. `T1 + 3 << T2` (apply whenever any! resource is shared)
 
