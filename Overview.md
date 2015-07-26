@@ -150,16 +150,10 @@ output of https://github.com/timnon/pyschedule/blob/master/examples/test-solvers
 
 True means that the constraint is working, False means that the constraint has no effect, and Error means that it produces an error when using it (to be fixed).
 
+### Outlook
 
+Constraints that are only partially implemented or on the TODO list:
 
-- likely to change: Capacities (CAP), e.g. `R1 = S.Resource('R1',capacity=(1,4)); T1 = S.Task('T1',capacity_req=2); T1 += R1` (only one capacity type, default is length)
-- likely to change: Last/First Task on resource (LAST), e.g. `T1 > R1` or `T1 < R1`
-
-
-
-### Task Groups (will be replaced by mult parameter of tasks)
-- High-Multiplicity type definition of similar tasks for speed (#GROUP)
-
-### Scenario Options
-- is_same_resource_precs_lax (default True): if `T1 < T2`, then if possible both are scheduled on the same resource
-- is_same_resource_precs_tight (default True): if `T1 <= T2`, then if possible both are scheduled on the same resource
+- **CAP :** capacities, the envisioned syntax is `S += R1[3:7] < 2' to ensure R1 can only process 2 time units between 3 and 7. Other metrics except pure time consumption should also be supported
+- **FIRST :** first/last tasks on resources, the envisioned syntax is `S += R1[3:7] < T1' to ensure that T1 is the last task on R1 in between 3 and 7
+- **MULT :** high-multiplicity scheduling, the envisioned syntax is `T1 = S.Task('T1',mult=10)` which ensures that T1 is seen as a task consisting of 10 identical parts. This is partially done using task_groups in solver pulp.solve_discrete. Using this instead of adding 10 identical tasks can help the solver
