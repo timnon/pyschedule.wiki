@@ -21,7 +21,7 @@ pyschedule tries to gain the best of two worlds by supporting classical MIP-mode
 - to be continued ...
 
 There are also some pre-defined heuristics (meta-solvers) that build on other solvers:
-### Heuristics
+
 - **solvers.listsched.solve :** iteratively add tasks
 - **solvers.localsearch.solve :** iteratively remove and add tasks
 
