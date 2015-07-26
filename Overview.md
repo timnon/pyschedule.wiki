@@ -39,7 +39,7 @@ pyschedule has been tested with python 2.7 and 3.4. All solvers support a parame
 - **LAXPLUS :** lax precedences with offset, e.g. `T1 + 3 < T2`, T1 is finished 3 time units before T2 starts
 - **TIGHT :** tight precedences, e.g. `T1 <= T2`, T2 starts exactly when T1 finishes
 - **TIGHTPLUS :** tight precedences with offset, e.g. `T1 + 3 <= T2`, T2 starts exactly 3 time units after T1 finishes
-- **COND :** conditional precedences, e.g. `T1 + 3 << T2`, if T1 and T2 share any resource, then T1 is finished 3 time units before T2 starts
+- **COND :** conditional precedences, e.g. `T1 + 3 << T2`, if T1 and T2 share any resource and T1 finishes before T2, then T1 is finished 3 time units before T2 starts
 
 #### Resources
 each task needs at least one resource. To keep the syntax concise, pyschedule used % as an operator to connect tasks and resources
@@ -159,3 +159,4 @@ Constraints that are only partially implemented or on the TODO list:
 - **CAP :** capacities, the envisioned syntax is `S += R1[3:7] < 2' to ensure R1 can only process 2 time units between 3 and 7. Other metrics except pure time consumption should also be supported
 - **FIRST :** first/last tasks on resources, the envisioned syntax is `S += R1[3:7] < T1' to ensure that T1 is the last task on R1 in between 3 and 7
 - **MULT :** high-multiplicity scheduling, the envisioned syntax is `T1 = S.Task('T1',mult=10)` which ensures that T1 is seen as a task consisting of 10 identical parts. This is partially done using task_groups in solver pulp.solve_discrete. Using this instead of adding 10 identical tasks can help the solver
+- **??? :*** resource-dependent precedences, the envisioned syntax is `S += R1 % T1 + 3 << T2` which ensures that only on resource R1 the conditional precedence `T1 + 3 << T2` holds. This would make conditional precedences more applicable
