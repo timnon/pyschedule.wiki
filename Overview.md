@@ -6,9 +6,9 @@ In a nutshell, pyschedule is a package to formulate and solve resource-constrain
 ### Architecture
 
 - pyschedule is not a general optimization language but only targets the scheduling use case. However, this already covers quite a lot of problems seen in practice. Within this universe, it tries to be as simple as possible but not simpler
-- pyschedule is organized in scenarios where a scenario `S` is basically a list of tasks `S.T`, resources `S.R` and constraints `S.constraints` between tasks or tasks and resources. However, it is not necessary to study the internals of pyschedule to use it
-- pyschedule exploits the python language to provide a syntax that is comparable to the usual declarative description languages, e.g. `S += T1 < T2` means that in scenario `S` task `T1` should finish before task `T2` starts. Technically, `T1 < T2` generates a constraint of type `PrecedenceLax` which is added to `S`
-- pyschedule scenarios can be solved using different solvers which are not part of pyschedule. Hence, pyschedule offers a convenient front-end to formulate scheduling problems in order to try different approaches. The solution is written directly to the scenario. Specifically, each task `T` gets a start `T.start` and a list of resources `T.resources`
+- pyschedule is organized in scenarios where a scenario S is basically a list of tasks S.T, resources S.R and constraints S.constraints between tasks or tasks and resources. However, it is not necessary to study the internals of pyschedule to use it
+- pyschedule exploits the python language to provide a syntax that is comparable to the usual declarative description languages, e.g. `S += T1 < T2` means that in scenario S task T1 should finish before task T2 starts. Technically, T1 < T2 generates a constraint of type PrecedenceLax which is added to S
+- pyschedule scenarios can be solved using different solvers which are not part of pyschedule. Hence, pyschedule offers a convenient front-end to formulate scheduling problems in order to try different approaches. The solution is written directly to the scenario. Specifically, each task T gets a start T.start and a list of resources T.resources
 - pyschedule also offers [GANTT](https://en.wikipedia.org/wiki/Gantt_chart)-chart type of plotting, since optimization without visualization does not work
 
 ### Solvers
