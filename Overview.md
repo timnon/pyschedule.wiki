@@ -7,7 +7,7 @@ The basic architecture is as follows:
 
 - pyschedule is organized in scenarios where a scenario S is basically a list of tasks S.T, resources S.R and constraints S.constraints between tasks or tasks and resources. However, it is not necessary to study the internals of pyschedule to use it
 - the python language is exploited to provide a syntax that is comparable to the usual declarative description languages, e.g. S += T1 < T2 means that in scenario S task T1 should finish before task T2 starts. Technically, T1 < T2 generates a constraint of type PrecedenceLax which is added to S
-- scenarios can be solved using different solvers which are not of pyschedule. Hence, pyschedule offers a convenient front-end to formulate scheduling problems in order to try different approaches. The solution is written directly to the scenario. Specifically, each task T gets a start T.start and a list of resources T.resources
+- scenarios can be solved using different solvers which are not part of pyschedule. Hence, pyschedule offers a convenient front-end to formulate scheduling problems in order to try different approaches. The solution is written directly to the scenario. Specifically, each task T gets a start T.start and a list of resources T.resources
 
 
 
@@ -26,6 +26,7 @@ pyschedule has been tested with python 2.7 and 3.4. All solvers support a parame
 
 
 ### Precedences
+- Fixed Start and Resources (FIX), e.g. `T1.start = 3; T1.resource = [R1]`
 - Bounds (BOUND), e.g. `T1 > 3` or `T1 < 5`
 - Precedences (PREC), e.g. `T1 < T2` with offset (PRECPLUS) e.g. `T1 + 3 < T2`
 - Tight Precedences (TIGHT), e.g. `T1 <= T2` with offset (TIGHTPLUS) e.g. `T1 + 3 <= T2`
@@ -62,6 +63,13 @@ output of https://github.com/timnon/pyschedule/blob/master/examples/test-solvers
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <th>BOUND</th>
+      <td>  True</td>
+      <td>  Error</td>
+      <td>  True</td>
+      <td>  True</td>
+    </tr>
     <tr>
       <th>BOUND</th>
       <td>  True</td>
@@ -119,6 +127,13 @@ output of https://github.com/timnon/pyschedule/blob/master/examples/test-solvers
       <td> True</td>
     </tr>
     <tr>
+      <th>ALTMULT</th>
+      <td>  True</td>
+      <td> True</td>
+      <td>  True</td>
+      <td> True</td>
+    </tr>
+    <tr>
       <th>CUMUL</th>
       <td> False</td>
       <td> True</td>
@@ -127,6 +142,8 @@ output of https://github.com/timnon/pyschedule/blob/master/examples/test-solvers
     </tr>
   </tbody>
 </table>
+
+True means that the constraint is working, False means that the constraint has no effect, and Error means that it produces an error when using it.
 
 
 ### Heuristics
