@@ -9,10 +9,6 @@ The basic architecture is as follows:
 - the python language is exploited to provide a syntax that is comparable to the usual declarative description languages, e.g. S += T1 < T2 means that in scenario S task T1 should finish before task T2 starts. Technically, T1 < T2 generates a constraint of type PrecedenceLax which is added to S
 - scenarios can be solved using different solvers which are not part of pyschedule. Hence, pyschedule offers a convenient front-end to formulate scheduling problems in order to try different approaches. The solution is written directly to the scenario. Specifically, each task T gets a start T.start and a list of resources T.resources
 
-
-
-
-
 pyschedule tries to gain the best of two worlds by supporting classical MIP-models as well as Constraint Programming solvers:
 
 - **solvers.pulp.solve(scenario,kind) :** classical bigM-type MIP-formulation build on top of package pulp, works for small models. Use parameter "kind" to select the MIP-solver ("CBC" (default if kind is not provided), "CPLEX", "GLPK"). CBC is part of pulp and hence works out of the box
@@ -26,15 +22,17 @@ pyschedule has been tested with python 2.7 and 3.4. All solvers support a parame
 
 
 ### Precedences
-- Fixed Start and Resources (FIX), e.g. `T1.start = 3; T1.resource = [R1]`
-- Bounds (BOUND), e.g. `T1 > 3` or `T1 < 5`
-- Lax Precedences (LAX), e.g. `T1 < T2` with offset (LAXPLUS) e.g. `T1 + 3 < T2`
-- Tight Precedences (TIGHT), e.g. `T1 <= T2` with offset (TIGHTPLUS) e.g. `T1 + 3 <= T2`
-- Conditional Precedences (COND), e.g. `T1 + 3 << T2` (apply whenever any! resource is shared)
+- **FIX :** fixed start and used resources, e.g. `T1.start = 3; T1.resource = [R1]`
+- **BOUND :** normal bounds, e.g. `T1 > 3` or `T1 < 5`
+- **LAX :** lax precedences, e.g. `T1 < T2`
+- **LAXPLUS :** lax precedences with offset, e.g. `T1 + 3 < T2`
+- **TIGHT :** tight precedences, e.g. `T1 <= T2` 
+- **TIGHTPLUS :** tight precedences with offset, e.g. `T1 + 3 <= T2`
+- **COND :** conditional precedences, e.g. `T1 + 3 << T2` (apply whenever any! resource is shared)
 
 ### Resources
 each task needs at least one resource
-- Multiple resources (MULT), e.g. `T1 += R1, R2`
+- **MULT :** Multiple resources, e.g. `T1 += R1, R2`
 - Alternative resources (ALT), e.g. `T1 += R1 | R2`
 - Cumulative resources (CUMUL), e.g. `R1 = S.Resource('R1',size=3); T1 += 2*R1`
 - likely to change: Capacities (CAP), e.g. `R1 = S.Resource('R1',capacity=(1,4)); T1 = S.Task('T1',capacity_req=2); T1 += R1` (only one capacity type, default is length)
