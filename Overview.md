@@ -13,11 +13,11 @@ In a nutshell, pyschedule is a package to formulate and solve resource-constrain
 
 pyschedule tries to gain the best of two worlds by supporting classical MIP-models as well as Constraint Programming solvers. All solvers are in the solvers subpackage:
 
-- **pulp.solve(scenario,kind) :** classical bigM-type MIP-formulation build on top of package pulp, works for small models. Use parameter "kind" to select the MIP-solver ("CBC" (default if kind is not provided), "CPLEX", "GLPK"). CBC is part of pulp and hence works out of the box
+- **pulp.solve(scenario,kind) :** classical bigM-type MIP-formulation build on top of package [pulp](https://github.com/coin-or/pulp), works for small models. Use parameter "kind" to select the MIP-solver ("CBC" (default if kind is not provided), "CPLEX", "GLPK"). CBC is part of pulp and hence works out of the box
 - **pulp.solve_discrete(scenario,horizon,kind) :** time-indexed MIP-formulation, requires a "horizon"-parameter which defines the maximum number of time periods. The specific MIP-solver can also be selected via parameter "kind"
-- **ortools.solve(scenario,horizon) :** the open source CP-solver of Google, a little restricted but good to ensure feasibility of larger models. Also requires the "horizon"-parameter. Make sure that package "ortools" is installed
-- **cpoptimizer.solve(scenario) :** IBM CP Optimizer, requires command "oplrun" to be executable. Runs fast on very large problems
-- **cpoptimizer.solve_docloud(scenario,api_key) :** IBM CP Optimizer hosted in the cloud, you need to provide an "api_key" which you can get at https://developer.ibm.com/docloud/ for a trial
+- **ortools.solve(scenario,horizon) :** the open source CP-solver of Google, a little restricted but good to ensure feasibility of larger models. Also requires the "horizon"-parameter. Make sure that package [ortools](https://github.com/google/or-tools) is installed
+- **cpoptimizer.solve(scenario) :** [IBM CP Optimizer](http://www-01.ibm.com/software/commerce/optimization/cplex-cp-optimizer/), requires command "oplrun" to be executable. Industrial-scale solver that runs fast on very large problems
+- **cpoptimizer.solve_docloud(scenario,api_key) :** IBM CP Optimizer hosted in the cloud, you need to provide an "api_key" which you can get [here](https://developer.ibm.com/docloud/) for a trial
 - to be continued ...
 
 There are also some pre-defined heuristics (meta-solvers) that build on other solvers:
