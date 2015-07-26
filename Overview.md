@@ -43,7 +43,7 @@ pyschedule has been tested with python 2.7 and 3.4. All solvers support a parame
 each task needs at least one resource. To keep the syntax concise, pyschedule used % as an operator to connect tasks and resources
 - **MULT :** multiple resources, e.g. `S += T1 % [R1, R2]`, T1 uses R1 and R2
 - **ALT :** alternative resources, e.g. `S += T1 % R1 | R2`, T1 uses either R1 or R2
-- **ALTMULT :** alternative resources which are similar for different tasks, e.g. S += R1 | R2 % [T1,T2], if T1 and T2 either use R1 or R2, but they both use the same one
+- **ALTMULT :** alternative resources which are similar for different tasks, e.g. S += R1 | R2 % [T1,T2], T1 and T2 either use R1 or R2, but they both use the same one
 - **CUMUL :** cumulative resources, e.g. `R1 = S.Resource('R1',size=3); S += T1 % R1*2`, R1 has size 3 and T1 uses 2 units of that size whenever run. This can be used to model worker pools or any other resource with a high multiplicity. Using a resource of size n instead n resources of size 1 often helps also the solver
 
 
