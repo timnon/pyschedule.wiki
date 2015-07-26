@@ -64,7 +64,7 @@ output of https://github.com/timnon/pyschedule/blob/master/examples/test-solvers
   </thead>
   <tbody>
     <tr>
-      <th>BOUND</th>
+      <th>FIX</th>
       <td>  True</td>
       <td>  Error</td>
       <td>  True</td>
