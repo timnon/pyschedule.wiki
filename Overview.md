@@ -85,14 +85,14 @@ output of the [test script](https://github.com/timnon/pyschedule/blob/master/exa
       <td> True</td>
     </tr>
     <tr>
-      <th>PREC</th>
+      <th>LAX</th>
       <td>  True</td>
       <td> True</td>
       <td>  True</td>
       <td> True</td>
     </tr>
     <tr>
-      <th>PRECPLUS</th>
+      <th>LAX</th>
       <td>  True</td>
       <td> True</td>
       <td> False</td>
