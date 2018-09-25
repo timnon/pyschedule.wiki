@@ -1,1 +1,2 @@
 - resource groups instead of sizes
+- Slices on lists
